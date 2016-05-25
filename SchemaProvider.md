@@ -22,16 +22,21 @@ interface IJsonSchemaProvider {
   getFilePattern(): string;
 }
 ```
+####Methods:
+* `getSchemaURI()` - should return an URI (currently `http://` and `file://` formats are supported)
+* `getFilePattern()` - should return a glob pattern, which identifies the files for which the proposals will be active. Check out [minimatch](https://www.npmjs.com/package/minimatch) for more on the pattern.
 
-And in your `main.js` (or compiled `.ts`, or uncompiled `.coffe`) file:
+####Examples:
+In your `main.js` (or compiled `.ts`, or uncompiled `.coffe`) file:
 
 ```ts
 import {join} from 'path';
+const fileUrl = require('file-url');
 
 export function myProviderMethod() /*: IJsonSchemaProvider*/ {
   return {
     getSchemaURI(): string {
-      return join(__dirname, './my-json-schema.json');
+      return fileUrl(join(__dirname, './my-json-schema.json'));
     }
     
     getFilePattern(): string {
@@ -41,15 +46,16 @@ export function myProviderMethod() /*: IJsonSchemaProvider*/ {
 }
 ```
 
-Or using regular ES5 js:
+Or using ES5:
 
 ```js
 var path = require('path');
+var fileUrl = require('file-url');
 
 function myProviderMethod() {
   return {
     getSchemaURI: function() {
-      return path.join(__dirname, './my-json-schema.json');
+      return fileUrl(path.join(__dirname, './my-json-schema.json'));
     },
     
     getFilePattern(): function() {
