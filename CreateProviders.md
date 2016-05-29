@@ -1,7 +1,8 @@
 #proposals for your own json files
 This package provides a very convenient way to add support for your own json completions, but
-first you need to be familiar with the [atom provider-consumer API](https://atom.io/docs/v1.0.4/behind-atom-interacting-with-packages-via-services)
+first you need to be familiar with Atoms [services API](http://blog.atom.io/2015/03/25/new-services-API.html)
 
-###Two way of creating providers
-1. [[Schema based|SchemaProvider]]
-2. [[Non-schema based (custom)|CustomProvider]]
+###creating providers
+1. If your schema would be useful for many, send it to the [SchemaStore](https://github.com/SchemaStore/schemastore) repo! This package will automatically use it on restart.
+2. You can also create a [[schema based|SchemaProvider]] provider
+3. Or a [[non-schema based (custom)|CustomProvider]] provider
