@@ -1,4 +1,4 @@
-##proposals for schemas ([v4](http://json-schema.org/documentation.html))
+## proposals for schemas ([v4](http://json-schema.org/documentation.html))
 This is the easier of the two ways, you can provide completions. To get started, create an entry in your `package.json` file:
 ```json
 {
@@ -22,51 +22,31 @@ interface IJsonSchemaProvider {
   getFilePattern(): string;
 }
 ```
-####Methods:
+#### Methods:
 * `getSchemaURI()` - should return an URI (currently `http://` and `file://` formats are supported)
-* `getFilePattern()` - should return a glob pattern, which identifies the files for which the proposals will be active. Check out [minimatch](https://www.npmjs.com/package/minimatch) for more on the pattern.
+* `getFilePattern()` - should return a glob pattern, which identifies the files for which the proposals will be active. Check out [minimatch](https://www.npmjs.com/package/minimatch) for more on how patterns look like.
 
-####Examples:
-In your `main.js` (or compiled `.ts`, or uncompiled `.coffe`) file:
+#### Example:
+In your `main.js` file:
 
-```ts
-import {join} from 'path';
+```js
+"use babel"; // optional
+
+const { join } = require('path');
 const fileUrl = require('file-url');
 
-export function myProviderMethod() /*: IJsonSchemaProvider*/ {
+function myProviderMethod() {
   return {
     getSchemaURI(): string {
       return fileUrl(join(__dirname, './my-json-schema.json'));
     }
-    
     getFilePattern(): string {
       return 'my-json.json';
     }
   };
 }
-```
 
-Or using ES5:
-
-```js
-var path = require('path');
-var fileUrl = require('file-url');
-
-function myProviderMethod() {
-  return {
-    getSchemaURI: function() {
-      return fileUrl(path.join(__dirname, './my-json-schema.json'));
-    },
-    
-    getFilePattern(): function() {
-      return 'my-json.json';
-    }
-  };
-}
-
-module.exports = {
-  myProviderMethod: myProviderMethod;
-};
+module.exports = { myProviderMethod };
 ```
 
 This will enable autocomplete in `my-json.json` files, and the completions will consider the given schema, when providing the completions.
